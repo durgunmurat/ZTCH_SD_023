@@ -1,0 +1,161 @@
+<mvc:View controllerName="app.ZTCH_FATURA_ODEME.controller.View1"
+	xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:fb="sap.ui.comp.filterbar">
+	<Shell id="shell">
+		<App id="app">
+			<pages>
+				<Page id="page" title="" showNavButton="false" navButtonPress="onNavBack" showFooter="true">
+					<content>
+						<Panel id="formPanel"></Panel>
+						<core:HTML id="idHTMLContent"/>
+						<IconTabBar id="idIconTabBar" select=".onFilterSelect" class="sapUiResponsiveContentPadding">
+							<items>
+								<IconTabFilter key="key1" id="Icon1" icon="sap-icon://customer-and-supplier" iconColor="Default" text="Fatura Ödeme" count="0">
+									<Title id="ListTitleId" level="H2" text="Fatura (0)"/>
+									<Table items="{/ListSet}" id="idTable" sticky="ColumnHeaders,HeaderToolbar" growingThreshold="10" growing="true" mode="SingleSelectLeft" updateFinished="onListUpdateFinished">
+										<headerToolbar>
+											<OverflowToolbar>
+												<content>
+													<ToolbarSpacer />
+													<Label text="Kredi Segmenti" />
+													<Input id="kkberInput" width="10%" />
+													<Button text="Filtrele" press="onFilterKkber" />
+												</content>
+											</OverflowToolbar>
+										</headerToolbar>
+										<columns>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Müşteri No"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Fatura No"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Kredi Segmenti"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Tanımı"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Fatura Yaratma Tarihi"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Ödeme Koşulu"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Ödeyen"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Mail Adresi"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Ödenecek Tutar"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="End">
+												<Text text="Tutar"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Para Birimi"/>
+											</Column>
+										</columns>
+										<items>
+											<ColumnListItem >
+												<cells>
+													<Text text="{Kunrg}"/>
+													<Text text="{Vbeln}"/>
+													<Text text="{Kkber}"/>
+													<Text text="{Kkbtx}"/>
+													<Text text="{path : 'Fkdat' ,type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy'}}"/>
+													<Text text="{Zterm}"/>
+													<Text text="{Kunrg2}"/>
+													<Text text="{Zzcustomeremail}"/>
+													<Input value="{path:'EntryNetwr', formatter: '.formatter.currencyValue' }" textAlign="End" submit=""/>
+													<Text text="{path:'Netwr' , formatter: '.formatter.currencyValue' }" textAlign="End"/>
+													<Text text="{Waers}"/>
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+								</IconTabFilter>
+								<IconTabFilter key="key2" id="Icon2" icon="sap-icon://inspection" iconColor="Default" text="Avans Ödeme">
+									<Title id="ManuelListTitleId" level="H2" text="Manuel Borç Ödeme (0)"/>
+									<Table items="{/ManuelListSet}" id="idTable1" sticky="ColumnHeaders,HeaderToolbar" growingThreshold="10" growing="true" mode="SingleSelectLeft" updateFinished="onListUpdateFinished1">
+										<headerToolbar>
+											<OverflowToolbar>
+												<content>
+													<ToolbarSpacer />
+													<Label text="Kredi Segmenti" />
+													<Input id="kkberInput2" width="10%" />
+													<Button text="Filtrele" press="onFilterKkber2" />
+												</content>
+											</OverflowToolbar>
+										</headerToolbar>
+										<columns>
+											<Column minScreenWidth="Tablet" visible="false" demandPopin="true" hAlign="Center">
+												<Text text="Fatura No"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Müşteri No"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Müşteri Adı"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Kredi Segmenti"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Tanımı"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Mail Adresi"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Telefon"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Manuel Ödeme Tutarı"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="End">
+												<Text text="Tutar"/>
+											</Column>
+											<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+												<Text text="Para Pirimi"/>
+											</Column>
+										</columns>
+										<items>
+											<ColumnListItem >
+												<cells>
+													<Text text="{Vbeln}" visible="false"/>
+													<Text text="{Kunrg}"/>
+													<Text text="{Name1}"/>
+													<Text text="{Kkber}"/>
+													<Text text="{Kkbtx}"/>
+													<Text text="{Zzcustomeremail}"/>
+													<Text text="{Zzcustomerphone}"/>
+													<Input value="{path:'Manuelnetwr', formatter: '.formatter.currencyValue' }" textAlign="End" submit=""/>
+													<Text text="{path:'Netwr' , formatter: '.formatter.currencyValue' }"/>
+													<Text text="{Waers}"/>
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+								</IconTabFilter>
+							</items>
+						</IconTabBar>
+					</content>
+					<footer>
+						<OverflowToolbar>
+							<ToolbarSpacer/>
+							<Button text="Tahsilat Bilgileri" press="onTahsilatBilgi" type="Emphasized"/>
+							<Button text="Ödeme Yap" press="onKartBilgileriGir" type="Emphasized"/>
+							<Button text="Ödeme Linki Al" press="onOdeme($event,'11')" type="Emphasized"/>
+						</OverflowToolbar>
+					</footer>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

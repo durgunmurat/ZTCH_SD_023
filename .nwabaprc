@@ -1,0 +1,12 @@
+{ 
+    "base":"./dist", 
+    "conn_usestrictssl":false, 
+    "conn_server":"http://172.20.20.18:8000",
+    "conn_client":"100", 
+    "conn_user":"BTD-DEVUSR26",
+    "conn_password":"Zorlu2025.",
+    "abap_package":"ZTCH_FIORI",
+    "abap_bsp":"ZTCH_SD_023V2",
+    "abap_bsp_text":"Fatura Ödeme Ekranı",
+    "abap_transport":"TFDK901827" 
+} 

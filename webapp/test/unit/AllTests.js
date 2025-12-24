@@ -1,0 +1,1 @@
+sap.ui.define(["app/ZTCH_FATURA_ODEME/test/unit/controller/View1.controller"],function(){"use strict"});

@@ -1,0 +1,5 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <SelectDialog noDataText="Kayıt bulunamadı !" title="Seçim yapınız" search="handleValueCustHelpSearch" confirm="handleValueCustHelpClose" items="{custModel>/Customers}" busy="true">
+        <StandardListItem title="{custModel>Name1}" description="{custModel>Kunnr}" type="Active" info="{custModel>Login}" />
+    </SelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,38 @@
+<mvc:View controllerName="app.ZTCH_FATURA_ODEME.controller.MusteriSec" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar">
+    <Shell id="shell">
+        <App id="app">
+            <pages>
+                <Page title="Fatura Ödeme">
+                    <headerContent>
+                        <Button icon="sap-icon://log" press="logoff" />
+                    </headerContent>
+                    <content>
+                        <Panel>
+                            <FlexBox width="100%" height="100%" alignItems="Center" justifyContent="Center">
+                                <items>
+                                    <VBox width="300px">
+                                        <items>
+                                            <VBox height="50px">
+                                                <items>
+                                                    <Input id="customerId" placeholder="Müşteri numarası giriniz..." width="100%" maxLength="10" change="customerPress" />
+                                                </items>
+                                            </VBox>
+                                            <Button text="Ara" width="100%" press="customerPress" />
+                                        </items>
+                                    </VBox>
+                                </items>
+                            </FlexBox>
+                            <VBox fitContainer="true" justifyContent="Start" alignItems="Center" alignContent="Center">
+                                <items>
+                                    <Text id="text" text="MÜŞTERİ PAROLASI" visible="false" />
+                                    <Input id="pasw" placeholder="Parola giriniz..." type="Password" visible="false" />
+                                    <Button id="loginId" width="12rem" text="Giriş Yap" type="Emphasized" press="onLoginTap" visible="false" />
+                                </items>
+                            </VBox>
+                        </Panel>
+                    </content>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

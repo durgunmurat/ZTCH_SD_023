@@ -1,0 +1,31 @@
+specVersion: "3.0"
+metadata:
+  name: app.ztch_fatura_odeme
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        backend:
+          - path: /sap
+            url: http://172.20.0.28:8000
+            client: "021"
+            destination: PSD
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: app.ZTCH_FATURA_ODEME
+        ui5Theme: sap_fiori_3
