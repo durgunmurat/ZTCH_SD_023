@@ -112,42 +112,43 @@ sap.ui.define(
       },
       onKartBilgileriGir: function (e) {
         var t = this;
-
+ 
         var a = Math.random().toString(36).substring(7);
-
+ 
         var i = this.byId("idIconTabBar").getSelectedKey();
-
+ 
         var r =
           i == "key2"
             ? t.byId("idTable1").getSelectedItem()
             : t.byId("idTable").getSelectedItem();
-
+ 
         var n = r.getBindingContext().getObject();
-
+ 
         var o = n.Netwr;
-
+       
+ 
         if (i == "key1") {
           var l = "MRD_SAT_01";
           var manuelEntry = numberFormat
             .getCurrencyInstance()
             .parse(r.getCells()[8].getValue())[0];
-
+ 
           var siparisNo = n.Vbeln;
         } else if (i == "key2") {
           l = "MRD_SAT_02";
-
+ 
           manuelEntry = numberFormat
             .getCurrencyInstance()
             .parse(r.getCells()[7].getValue())[0];
-
+ 
           siparisNo = Math.random().toString(36).substring(2, 11);
-
+ 
           // Tabloyu al
           var oTable = this.byId("idTable1");
-
+ 
           // Tablonun items binding'inden görünür satırları al
           var aItems = oTable.getItems();
-
+ 
           var nSum = 0;
           var taksit = 0;
           aItems.forEach(function (oItem) {
@@ -161,32 +162,32 @@ sap.ui.define(
               }
             }
           });
-
+ 
           // var oTable= this.getView().byId("idTable1");
-
+ 
           // var nRows= oTable.getBinding("items").getLength();
-
+ 
           // var nSum= 0;
-
+ 
           // for(var i=0; i<nRows; i++){
-
+ 
           // var oContext= oTable.getAggregation("items")[i];
-
+ 
           // nSum+= oContext.getBindingContext().getObject("Netwr").parseFloat();
-
+ 
           // }
           // // Tablo nesnesini al
           // var oTable = this.byId("idTable1");
-
+ 
           // // Tabloya bağlı modeli al
           // var oModel = oTable.getModel();
-
+ 
           // // Tabloya bağlı binding yolu (örneğin "/items")
           // var sPath = oTable.getBinding("items").getPath();
-
+ 
           // // Binding ile gelen verileri al
           // var aData = oModel.getProperty(sPath);
-
+ 
           // var nSum = 0;
           // aData.forEach(function (oItem) {
           //   var fValue = parseFloat(oItem.Netwr); // Netwr değerini sayıya çevir
@@ -195,12 +196,12 @@ sap.ui.define(
           //   }
           // });
         }
-
+ 
         if (manuelEntry == 0 || isNaN(manuelEntry)) {
           sap.m.MessageBox.warning("Ödenecek Tutarı girmelisiniz!");
           return e;
         }
-
+ 
         if (parseFloat(manuelEntry) > parseFloat(o)) {
           if (i == "key2" && parseFloat(o) > 0) {
             // sap.m.MessageBox.warning("Borç tutarından fazla girilemez!");
@@ -210,16 +211,64 @@ sap.ui.define(
             return e;
           }
         }
-
+ 
+        var taksitVal;
+        if (n && n.Taksit !== undefined && n.Taksit !== null && !isNaN(Number(n.Taksit))) {
+          taksitVal = parseInt(n.Taksit, 10);
+        } else if (typeof taksit !== 'undefined' && !isNaN(Number(taksit))) {
+          taksitVal = parseInt(taksit, 10);
+        } else {
+          taksitVal = 4;
+        }
+ 
+        // OData servisinden gelen Aktif alanı kontrol et
+        if (n.Aktif && n.Aktif.trim() !== "") {
+          var paymentAmt = parseFloat(manuelEntry) || 0;
+         
+          // Yeni senaryo: Aktif = 'A' ise
+          if (n.Aktif.trim() === "A") {
+            if (paymentAmt >= 200000) {
+              taksitVal = 6;
+            } else {
+              taksitVal = 4;
+            }
+          } else {
+            // Eski senaryo: x için mevcut mantık
+            var tahsilPrice = parseFloat(n.ZtahPrice) || 0;
+            var priceThreshold = tahsilPrice * 0.1; // Ztah_price'ın %10'u
+           
+            if (paymentAmt > priceThreshold) {
+              // If Netwr is negative, add +2 to the externally-provided taksitVal;
+              // otherwise leave taksitVal unchanged.
+              if (!isNaN(parseFloat(n.Netwr)) && parseFloat(n.Netwr) < 0) {
+                taksitVal = (taksitVal || 4) + 2;
+              }
+            }
+          }
+        }
+ 
+        // persist computed/selected taksit into the row model so frontend state reflects it
+        var ctxSel = r.getBindingContext && r.getBindingContext();
+        if (ctxSel) {
+          try {
+            ctxSel.getModel().setProperty(ctxSel.getPath() + "/Taksit", taksitVal);
+          } catch (e) {
+            // ignore if model is read-only or not supporting write
+          }
+        }
+ 
+        // update variable used when constructing payment form
+        var taksit = taksitVal;
+ 
         var oFormat = numberFormat.getFloatInstance({
           groupingEnabled: true, // grouping is enabled
           groupingSeparator: ".", // grouping separator is '.'
           groupingSize: 3, // the amount of digits to be grouped (here: thousand)
           decimalSeparator: ",", // the decimal separator must be different from the grouping separator
         });
-
+       
         manuelEntry = oFormat.format(manuelEntry);
-
+ 
         var d = n.Kunrg + n.Kkber;
         var m = window.location.href;
         if (
@@ -237,12 +286,12 @@ sap.ui.define(
           v = "cJoDmsxQ90zAjlpCwY8b";
           var g = "https://alt.merchantsafeunipay.com/merchant/index.jsp";
         }
-
+ 
         var b = p + "|" + d + "|" + a + "|" + v;
         var y = new jsSHA("SHA-256", "TEXT");
         y.update(b);
         var h = y.getHash("HEX");
-
+ 
         if (i == "key1") {
           var f =
             '<form class="httpForm" target="_blank" id="paymentForm' +
@@ -313,7 +362,7 @@ sap.ui.define(
           // } else {
           //   taksit = 4;
           // }
-
+ 
           var f =
             '<form class="httpForm" target="_blank" id="paymentForm' +
             a +
@@ -390,18 +439,18 @@ sap.ui.define(
       },
       onOdeme: function (e, a) {
         var i = this.byId("idIconTabBar").getSelectedKey();
-
+ 
         var r = this;
-
+ 
         var n = this.getOwnerComponent().getModel();
-
+ 
         var s =
           i == "key2"
             ? this.byId("idTable1").getSelectedItem()
             : this.byId("idTable").getSelectedItem();
-
+ 
         var o = s.getBindingContext().getObject();
-
+ 
         var manuelEntry =
           i === "key2"
             ? numberFormat
@@ -410,14 +459,14 @@ sap.ui.define(
             : numberFormat
                 .getCurrencyInstance()
                 .parse(s.getCells()[8].getValue())[0];
-
+ 
         var d = o.Netwr;
-
+ 
         if (manuelEntry == 0 || isNaN(manuelEntry)) {
           sap.m.MessageBox.warning("Ödenecek Tutarı girmelisiniz!");
           return e;
         }
-
+ 
         if (parseFloat(manuelEntry) > parseFloat(d)) {
           if (i == "key2" && parseFloat(d) > 0) {
             // sap.m.MessageBox.warning("Borç tutarından fazla girilemez!");
@@ -427,16 +476,16 @@ sap.ui.define(
             return e;
           }
         }
-
+ 
         var oFormat = numberFormat.getFloatInstance({
           groupingEnabled: true, // grouping is enabled
           groupingSeparator: ".", // grouping separator is '.'
           groupingSize: 3, // the amount of digits to be grouped (here: thousand)
           decimalSeparator: ",", // the decimal separator must be different from the grouping separator
         });
-
+ 
         manuelEntry = oFormat.format(manuelEntry);
-
+ 
         var c = {
           IvSecim: a,
           IvKunnr: o.Kunrg,
